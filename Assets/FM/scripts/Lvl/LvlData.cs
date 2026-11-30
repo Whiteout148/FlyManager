@@ -11,6 +11,7 @@ public class LvlData : ScriptableObject
     [SerializeField] private List<UnitData> _units;
     [SerializeField] private SeatingPlace _placePrefab;
     [SerializeField] private PlaneData _planeData;
+    [SerializeField] private PlaceUnlockData _unlockData;
     [SerializeField] private int _placesCount;
     [SerializeField] private int _waitingPlacesCount;
 
@@ -19,6 +20,7 @@ public class LvlData : ScriptableObject
     public IReadOnlyList<UnitData> Units => _units;
     public SeatingPlace Place => _placePrefab;
     public PlaneData PlaneData => _planeData;
+    public PlaceUnlockData UnlockData => _unlockData;
     public int PlacesCount => _placesCount;
     public int WaitingPlacesCount => _waitingPlacesCount;
 }

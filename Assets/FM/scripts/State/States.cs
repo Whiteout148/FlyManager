@@ -6,5 +6,8 @@ public enum States
 {
     Active,
     Inactive,
-    Captured
+    Captured,
+    sitted,
+    Waiting,
+    InGrid
 }

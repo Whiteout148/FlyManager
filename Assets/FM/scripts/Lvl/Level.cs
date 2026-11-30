@@ -14,8 +14,8 @@ public class Level : MonoBehaviour
     private List<SeatingPlace> _seatingPlaces;
     private List<SeatingPlace> _waitingPlaces;
     private AirPlane _plane;
-    private PlacementHandler _placementHandler;
-    private PathFinder _finder;
+    private PlaceUnlocker _unlocker;
+    private UnitPlacer _placer;
 
     private void OnDisable()
     {
@@ -30,44 +30,71 @@ public class Level : MonoBehaviour
 
     private void OnUnitHit(Unit unit)
     {
-        Debug.Log(unit.transform.gameObject.name + " hitt");
+        _placer.OnUnitHit(unit);
 
-        SeatingPlace place;
+        //Debug.Log(unit.transform.gameObject.name + " hitt");
 
-        if (_placementHandler.TryGetPlace(unit, out place))
-        {
-            List<Cell> path = new List<Cell>();
-            Debug.Log("place getted");
+        //SeatingPlace place;
 
-            if (_finder.TryFind(unit, out path))
-            {
-                Debug.Log("path finded");
+        //switch (unit.State)
+        //{
+        //    case States.InGrid:
+        //        if (_placementHandler.TryGetPlace(unit, out place))
+        //        {
+        //            List<Cell> path = new List<Cell>();
+        //            Debug.Log("place getted");
 
-                place.Switch(States.Captured);
-                unit.Move(path, place);
-            }
-            else
-            {
-                Debug.Log("path NOT finded");
-            }
-        }
-        else
-        {
-            Debug.Log("place NOT getted");
-        }
+        //            if (_finder.TryFind(unit, out path))
+        //            {
+        //                Debug.Log("path finded");
+
+        //                place.Switch(States.Captured);
+        //                _unlocker.OnPlaceOccupied(place);
+        //                unit.Move(path, place);
+        //            }
+        //            else
+        //            {
+        //                Debug.Log("path NOT finded");
+        //            }
+        //        }
+        //        else
+        //        {
+        //            Debug.Log("place NOT getted");
+        //        }
+        //        break;
+
+        //    case States.Waiting:
+        //        if (_placementHandler.TryGetPlace(unit, out place))
+        //        {
+        //            List<Cell> path = new List<Cell>();
+        //            Debug.Log("place getted");
+        //            place.Switch(States.Captured);
+        //            _unlocker.OnPlaceOccupied(place);
+        //            unit.Move(path, place);
+        //        }
+        //        else
+        //        {
+        //            Debug.Log("place NOT getted");
+        //        }
+        //        break;
+
+        //    case States.sitted:
+        //        break;
+        //}
     }
 
-    public void Init(List<Unit> units, IReadOnlyList<RuntimeCellsRow> grid, List<SeatingPlace> seatingPlaces, List<SeatingPlace> waitingPlaces, AirPlane plane, PlacementHandler placementHandler, GridOccupancy occupancy)
+    public void Init(List<Unit> units, IReadOnlyList<RuntimeCellsRow> grid, List<SeatingPlace> seatingPlaces, List<SeatingPlace> waitingPlaces, AirPlane plane, PlaceUnlocker unlocker, UnitPlacer placer)
     {
         _units = units;
         _cells = grid;
         _seatingPlaces = seatingPlaces;
         _waitingPlaces = waitingPlaces;
         _plane = plane;
-        _placementHandler = placementHandler;
-        _finder = new PathFinder(grid, occupancy);
+        _unlocker = unlocker;
+        _placer = placer;
 
         _inputReader.Clicked += OnInputGet;
         _raycaster.UnitDetected += OnUnitHit;
+        _placer.PlaceCaptured += _unlocker.OnPlaceOccupied;
     }
 }

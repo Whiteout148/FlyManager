@@ -55,14 +55,12 @@ public class LevelGenerator : MonoBehaviour
             ruleHandlers.Add(handler);
         }
 
-        foreach (SeatingPlace place in places)
-        {
-            place.Switch(States.Active);
-        }
-
         PlacementHandler placementHandler = new PlacementHandler(ruleHandlers, places, waitingPlaces);
         GridOccupancy gridOccupancy = new GridOccupancy(occupancyMap);
+        PlaceUnlocker unlocker = new PlaceUnlocker(places, lvlConfig.UnlockData);
+        PathFinder finder = new PathFinder(grid, gridOccupancy);
+        UnitPlacer placer = new UnitPlacer(finder, placementHandler);
 
-        _level.Init(units, grid, places, waitingPlaces, plane, placementHandler, gridOccupancy);
+        _level.Init(units, grid, places, waitingPlaces, plane, unlocker, placer);
     }
 }

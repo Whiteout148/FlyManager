@@ -18,8 +18,6 @@ public class PlacementHandler
 
     public bool TryGetPlace(Unit unit, out SeatingPlace place)
     {
-        bool isGetPlace = false;
-
         foreach (var planePlace in _planePlaces)
         {
             bool canSeat = true;
@@ -38,21 +36,23 @@ public class PlacementHandler
                 if (canSeat)
                 {
                     place = planePlace;
-                    isGetPlace = true;
                     return true;
                 }
             }
         }
 
-        if (!isGetPlace)
+        place = null;
+        return false;
+    }
+
+    public bool TryGetWaitingPlace(Unit unit, out SeatingPlace place)
+    {
+        foreach (var waitingPlace in _waitingPlaces)
         {
-            foreach (var waitingPlace in _waitingPlaces)
+            if (waitingPlace.State == States.Active)
             {
-                if (waitingPlace.State == States.Active)
-                {
-                    place = waitingPlace;
-                    return true;
-                }
+                place = waitingPlace;
+                return true;
             }
         }
 

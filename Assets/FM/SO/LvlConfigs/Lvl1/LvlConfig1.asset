@@ -32,5 +32,6 @@ MonoBehaviour:
   _placePrefab: {fileID: 4377541256655173035, guid: 7610ff2e6c339d14182abf16e5112bab,
     type: 3}
   _planeData: {fileID: 11400000, guid: ff559865ecb4eed438179a309f8887b6, type: 2}
+  _unlockData: {fileID: 11400000, guid: 6c11a70d268854f4399d83e459905535, type: 2}
   _placesCount: 10
   _waitingPlacesCount: 3
