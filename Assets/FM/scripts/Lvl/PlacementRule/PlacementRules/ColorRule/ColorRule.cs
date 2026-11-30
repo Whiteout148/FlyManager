@@ -15,4 +15,9 @@ public class ColorRule : PlacementRule
     {
         return new ColorRuleRealizer(this);
     }
+
+    public override IRuleHandler CreateHandler()
+    {
+        return new ColorRuleHandler();
+    }
 }

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class IStateSwitcher : MonoBehaviour
+public interface IStateSwitcher
 {
-    
+    void Switch(States state);
 }

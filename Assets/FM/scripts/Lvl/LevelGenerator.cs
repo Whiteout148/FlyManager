@@ -7,8 +7,9 @@ public class LevelGenerator : MonoBehaviour
 {
     [SerializeField] private GridArranger _gridArranger;
     [SerializeField] private LvlData _config;
-    [SerializeField] private Unit _unitPrefab;
+    [SerializeField] private Level _level;
     [SerializeField] private PlaneGenerator _planeGenerator;
+    [SerializeField] private WaitingPlaceGenerator _waitingPlaceGenerator;
 
     private void Start()
     {
@@ -23,6 +24,8 @@ public class LevelGenerator : MonoBehaviour
 
         int unitIndex = 0;
 
+        Dictionary<Cell, Unit> occupancyMap = new Dictionary<Cell, Unit>();
+
         for (int i = 0; i < grid.Count; i++)
         {
             RuntimeCellsRow row = grid[i];
@@ -31,7 +34,9 @@ public class LevelGenerator : MonoBehaviour
             {
                 Cell cell = row[x];
 
-                units.Add(Instantiate(lvlConfig.Units[unitIndex].Prefab, cell.transform.position, Quaternion.identity, transform));
+                Unit unit = Instantiate(lvlConfig.Units[unitIndex].Prefab, cell.transform.position, Quaternion.identity, transform);
+                units.Add(unit);
+                occupancyMap.Add(cell, unit);
                 unitIndex++;
             }
         }
@@ -39,11 +44,25 @@ public class LevelGenerator : MonoBehaviour
         AirPlane plane = _planeGenerator.Generate(lvlConfig);
         plane.ShowInside();
         List<SeatingPlace> places = _planeGenerator.PlaceSeats(plane, lvlConfig);
+        List<SeatingPlace> waitingPlaces = _waitingPlaceGenerator.Generate(lvlConfig.WaitingPlacesCount);
+        List<IRuleHandler> ruleHandlers = new List<IRuleHandler>();
 
         for (int i = 0; i < lvlConfig.Rules.Count; i++)
         {
             IRealizeRule realizer = lvlConfig.Rules[i].CreateRealizer();
             realizer.Realize(units, places);
+            IRuleHandler handler = lvlConfig.Rules[i].CreateHandler();
+            ruleHandlers.Add(handler);
         }
+
+        foreach (SeatingPlace place in places)
+        {
+            place.Switch(States.Active);
+        }
+
+        PlacementHandler placementHandler = new PlacementHandler(ruleHandlers, places, waitingPlaces);
+        GridOccupancy gridOccupancy = new GridOccupancy(occupancyMap);
+
+        _level.Init(units, grid, places, waitingPlaces, plane, placementHandler, gridOccupancy);
     }
 }

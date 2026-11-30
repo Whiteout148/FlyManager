@@ -45,6 +45,7 @@ public class PlaneGenerator : MonoBehaviour
                 SeatingPlace newPlace = Instantiate(data.Place, place);
                 newPlace.transform.localScale = Vector3.one;
                 newPlace.transform.localPosition = Vector3.zero;
+                newPlace.Init();
 
                 places.Add(newPlace);
                 count++;

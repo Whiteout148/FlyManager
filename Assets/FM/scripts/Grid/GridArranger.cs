@@ -17,6 +17,11 @@ public class GridArranger : MonoBehaviour
 
         for (int i = 0; i < rows.Count; i++)
         {
+            Debug.Log($"Row {i}: Count = {rows[i].Count}, Offset = {rows[i].Offset}");
+        }
+
+        for (int i = 0; i < rows.Count; i++)
+        {
             maxWidth = Mathf.Max(maxWidth, rows[i].Count + rows[i].Offset);
         }
 
@@ -35,6 +40,7 @@ public class GridArranger : MonoBehaviour
             RuntimeCellsRow runtimeRow = rowObject.AddComponent<RuntimeCellsRow>();
 
             rowObject.transform.localPosition = new Vector3(row.Offset * cellScale.x, 0, -y * cellScale.z) + centerOffset;
+            runtimeRow.Init(row.Offset);
 
             for (int x = 0; x < row.Count; x++)
             {

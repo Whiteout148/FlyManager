@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Paintable : MonoBehaviour
@@ -8,10 +9,16 @@ public class Paintable : MonoBehaviour
     [SerializeField] private string _colorName;
 
     private MaterialPropertyBlock _propertyBlock;
+    [SerializeField] private Color _currentColor;
+
+    public Color CurrentColor => _currentColor;
 
     private void Awake()
     {
         _propertyBlock = new MaterialPropertyBlock();
+
+        if (_renderers.Count > 0)
+            _currentColor = _renderers[0].sharedMaterial.GetColor(_colorName);
     }
 
     public void SetColor(Color color)
@@ -22,6 +29,8 @@ public class Paintable : MonoBehaviour
             _propertyBlock.SetColor(_colorName, color);
             renderer.SetPropertyBlock(_propertyBlock);
         }
+
+        _currentColor = color;
     }
 
     public void Hide()

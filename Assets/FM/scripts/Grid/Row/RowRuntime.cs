@@ -8,8 +8,7 @@ public class RowRuntime<T> : MonoBehaviour, IReadOnlyList<T>
 
     private RowCollection<T> _collection;
 
-    private RowCollection<T> Collection =>
-        _collection ??= new RowCollection<T>(_items);
+    private RowCollection<T> Collection => _collection ??= new RowCollection<T>(_items);
 
     public int Count => Collection.Count;
 

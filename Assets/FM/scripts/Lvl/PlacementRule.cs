@@ -9,4 +9,5 @@ public abstract class PlacementRule : ScriptableObject
     [SerializeField] private bool _useRule;
 
     public abstract IRealizeRule CreateRealizer();
+    public abstract IRuleHandler CreateHandler();
 }

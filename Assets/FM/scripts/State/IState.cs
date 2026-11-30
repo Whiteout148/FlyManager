@@ -2,7 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class IState : MonoBehaviour
+public interface IState 
 {
-    
+    void Enter();
+    void Exit();
 }

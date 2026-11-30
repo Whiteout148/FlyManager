@@ -33,3 +33,4 @@ MonoBehaviour:
     type: 3}
   _planeData: {fileID: 11400000, guid: ff559865ecb4eed438179a309f8887b6, type: 2}
   _placesCount: 10
+  _waitingPlacesCount: 3

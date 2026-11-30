@@ -12,6 +12,7 @@ public class LvlData : ScriptableObject
     [SerializeField] private SeatingPlace _placePrefab;
     [SerializeField] private PlaneData _planeData;
     [SerializeField] private int _placesCount;
+    [SerializeField] private int _waitingPlacesCount;
 
     public IReadOnlyList<CellsRow> Grid => _grid;
     public IReadOnlyList<PlacementRule> Rules => _rules;
@@ -19,4 +20,5 @@ public class LvlData : ScriptableObject
     public SeatingPlace Place => _placePrefab;
     public PlaneData PlaneData => _planeData;
     public int PlacesCount => _placesCount;
+    public int WaitingPlacesCount => _waitingPlacesCount;
 }

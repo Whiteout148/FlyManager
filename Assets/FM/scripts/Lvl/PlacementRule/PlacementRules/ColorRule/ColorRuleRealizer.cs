@@ -31,7 +31,7 @@ public class ColorRuleRealizer : IRealizeRule
         {
             if (places[i].TryGetComponent(out Paintable paintable))
             {
-                paintable.SetColor(_rule.SeatsColor[i]);
+                places[i].AddStates(new ColorState(paintable, _rule.SeatsColor[i]), new ColorState(paintable), new ColorState(paintable, Color.gray));
             }
         }
     }
