@@ -3,19 +3,22 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using System.Linq;
 
 public class UnitPlacer
 {
     private PathFinder _finder;
     private PlacementHandler _handler;
+    private PassengerRoute _passengerRoute;
 
     public event Action<SeatingPlace> PlaceCaptured;
     public event Action PlaceNotFound;
 
-    public UnitPlacer(PathFinder finder, PlacementHandler handler)
+    public UnitPlacer(PathFinder finder, PlacementHandler handler, PassengerRoute router)
     {
         _finder = finder;
         _handler = handler;
+        _passengerRoute = router;
     }
 
     public void OnUnitHit(Unit unit)
@@ -27,21 +30,14 @@ public class UnitPlacer
         switch (unit.State)
         {
             case States.InGrid:
-                if (TryPlaceUnit(unit))
-                {
-
-                }
+                TryPlaceUnit(unit);
                 break;
 
             case States.Waiting:
                 if (_handler.TryGetPlace(unit, out place))
                 {
-                    unit.Switch(States.sitted);
-                    Send(unit, null, place);
+                    SendToSeatingPlace(unit, new List<Transform>(), place);
                 }
-                break;
-
-            case States.sitted:
                 break;
         }
     }
@@ -49,6 +45,8 @@ public class UnitPlacer
     private bool TryPlaceUnit(Unit unit)
     {
         SeatingPlace place;
+
+        States state;
 
         if (!_handler.TryGetPlace(unit, out place))
         {
@@ -60,29 +58,50 @@ public class UnitPlacer
             }
             else
             {
-                unit.Switch(States.Waiting);
+                state = States.Waiting;
             }
         }
         else
         {
-            unit.Switch(States.sitted);
+            state = States.Sitted;
         }
 
         List<Cell> path = new List<Cell>();
 
         if (_finder.TryFind(unit, out path))
         {
-            Send(unit, path, place);
+            List<Transform> transformPath = path.Select(cell => cell.transform).ToList();                  
+            _finder.OnGridEscaped(unit, path[0]);
+
+            switch (state)
+            {
+                case States.Sitted:
+                    SendToSeatingPlace(unit, transformPath, place);
+                    break;
+
+                case States.Waiting:
+                    SendToWaitingPlace(unit, transformPath, place);
+                    break;
+            }
+
             return true;
         }
 
         return false;
     }
 
-    private void Send(Unit unit, List<Cell> path, SeatingPlace place)
+    private void SendToSeatingPlace(Unit unit, List<Transform> path, SeatingPlace place)
     {
-        place.Switch(States.Captured);
-        unit.Move(path, place);
+        path.AddRange(_passengerRoute.GetRoute(place));
+        place.Switch(States.Reserved);
+        unit.OnSeatingPlaceFounded(path, place);
+        PlaceCaptured?.Invoke(place);
+    }
+
+    private void SendToWaitingPlace(Unit unit, List<Transform> path, SeatingPlace place)
+    {
+        place.Switch(States.Reserved);
+        unit.OnWaitingPlaceFounded(path, place);
         PlaceCaptured?.Invoke(place);
     }
 }

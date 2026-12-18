@@ -37,19 +37,24 @@ public class PlaneGenerator : MonoBehaviour
 
         foreach (PlaneSection section in plane.Sections)
         {
-            foreach (Transform place in section.Places)
+            List<SeatingPlace> sectionPlaces = new List<SeatingPlace>();
+
+            foreach (Transform position in section.Positions)
             {
                 if (count >= data.PlacesCount)
                     return places;
 
-                SeatingPlace newPlace = Instantiate(data.Place, place);
+                SeatingPlace newPlace = Instantiate(data.Place, position);
                 newPlace.transform.localScale = Vector3.one;
                 newPlace.transform.localPosition = Vector3.zero;
                 newPlace.Init();
 
                 places.Add(newPlace);
+                sectionPlaces.Add(newPlace);
                 count++;
             }
+
+            section.Init(sectionPlaces);
         }
 
         return places;

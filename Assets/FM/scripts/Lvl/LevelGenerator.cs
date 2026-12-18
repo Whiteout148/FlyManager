@@ -10,6 +10,8 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] private Level _level;
     [SerializeField] private PlaneGenerator _planeGenerator;
     [SerializeField] private WaitingPlaceGenerator _waitingPlaceGenerator;
+    [SerializeField] private UnitData _female;
+    [SerializeField] private UnitData _male;
 
     private void Start()
     {
@@ -34,7 +36,23 @@ public class LevelGenerator : MonoBehaviour
             {
                 Cell cell = row[x];
 
-                Unit unit = Instantiate(lvlConfig.Units[unitIndex].Prefab, cell.transform.position, Quaternion.identity, transform);
+                Unit unit;
+
+                switch (lvlConfig.Genders[unitIndex])
+                {
+                    case GenderState.Male:
+                        unit = Instantiate(_male.Prefab, cell.transform.position, Quaternion.identity, transform);
+                        break;  
+
+                    case GenderState.Female:
+                        unit = Instantiate(_female.Prefab, cell.transform.position, Quaternion.identity, transform);
+                        break;
+
+                    default:
+                        unit = null;
+                        break;
+                }
+
                 units.Add(unit);
                 occupancyMap.Add(cell, unit);
                 unitIndex++;
@@ -51,15 +69,23 @@ public class LevelGenerator : MonoBehaviour
         {
             IRealizeRule realizer = lvlConfig.Rules[i].CreateRealizer();
             realizer.Realize(units, places);
-            IRuleHandler handler = lvlConfig.Rules[i].CreateHandler();
+
+            if (lvlConfig.Rules[i].ContainsUI)
+            {
+                IUIRealizeRule uiRealizer = _config.Rules[i].CreateUIRealizer();
+                uiRealizer.Realize(units, places);
+            }
+
+            IRuleHandler handler = lvlConfig.Rules[i].CreateHandler(units, places);
             ruleHandlers.Add(handler);
         }
 
+        PlaceUnlocker unlocker = new PlaceUnlocker(places, lvlConfig.UnlockData);
         PlacementHandler placementHandler = new PlacementHandler(ruleHandlers, places, waitingPlaces);
         GridOccupancy gridOccupancy = new GridOccupancy(occupancyMap);
-        PlaceUnlocker unlocker = new PlaceUnlocker(places, lvlConfig.UnlockData);
         PathFinder finder = new PathFinder(grid, gridOccupancy);
-        UnitPlacer placer = new UnitPlacer(finder, placementHandler);
+        PassengerRoute router = new PassengerRoute(plane);
+        UnitPlacer placer = new UnitPlacer(finder, placementHandler, router);
 
         _level.Init(units, grid, places, waitingPlaces, plane, unlocker, placer);
     }

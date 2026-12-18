@@ -16,8 +16,8 @@ public class ColorRule : PlacementRule
         return new ColorRuleRealizer(this);
     }
 
-    public override IRuleHandler CreateHandler()
+    public override IRuleHandler CreateHandler(List<Unit> units, List<SeatingPlace> places)
     {
-        return new ColorRuleHandler();
+        return new ColorRuleHandler(FiltUnits(units), FiltPlaces(places)); ;
     }
 }

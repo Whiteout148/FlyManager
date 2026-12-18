@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 357ee9b4d4c44744da4e8c2919760920, type: 3}
+  m_Name: LvlConfig
+  m_EditorClassIdentifier: 
+  _grid:
+  - {fileID: 11400000, guid: 2e9187da98f304c4a9474f9cc2dd6244, type: 2}
+  - {fileID: 11400000, guid: 7890f69aaa577a44c9bfa8aab04d1f81, type: 2}
+  - {fileID: 11400000, guid: 47376fab1c467c64abafc3e3a492276c, type: 2}
+  - {fileID: 11400000, guid: c0e6c9a927ef28c43ac8edab305e220f, type: 2}
+  _rules:
+  - {fileID: 11400000, guid: db5820851bc67c0448544ee0843e2c2d, type: 2}
+  _genders: 010000000100000001000000000000000000000000000000010000000100000001000000000000000100000000000000
+  _placePrefab: {fileID: 6112760711201324471, guid: 7610ff2e6c339d14182abf16e5112bab,
+    type: 3}
+  _planeData: {fileID: 11400000, guid: 85cc9b4b8a212784aa5cfecc0f892767, type: 2}
+  _unlockData: {fileID: 11400000, guid: 10be0eb424188d84c9d697d45b07cb03, type: 2}
+  _placesCount: 12
+  _waitingPlacesCount: 2

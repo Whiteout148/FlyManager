@@ -115,6 +115,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1124155768563529074
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1537813722786427857}
+  m_Layer: 0
+  m_Name: UnitPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1537813722786427857
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124155768563529074}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.00000011920929, y: -0.0000001192093, z: 1.0000001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3456719080240979542}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1150269130158538227
 GameObject:
   m_ObjectHideFlags: 0
@@ -296,6 +327,7 @@ Transform:
   - {fileID: 4591026671877183260}
   - {fileID: 4975983854601918237}
   - {fileID: 7998118627670782045}
+  - {fileID: 1537813722786427857}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7138908624528813646
@@ -310,10 +342,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d2d491aa2886c34a81bd584284c8e0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _placesPositions:
+  - {fileID: 3735680635913863996}
+  - {fileID: 1260593072639118792}
   _places:
   - {fileID: 3735680635913863996}
   - {fileID: 1260593072639118792}
   _end: {fileID: 7998118627670782045}
+  _unitPose: {fileID: 1537813722786427857}
 --- !u!114 &3020991269459261502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -330,6 +366,7 @@ MonoBehaviour:
   - {fileID: 1592701975984005738}
   - {fileID: 7535534977182426984}
   _colorName: _TintColor
+  _currentColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &4180406113719608181
 GameObject:
   m_ObjectHideFlags: 0

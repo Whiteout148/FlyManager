@@ -9,30 +9,10 @@ public class GridOccupancy
     public GridOccupancy(Dictionary<Cell, Unit> occupiedCells)
     {
         _occupiedCells = occupiedCells;
-
-        foreach (Unit unit in _occupiedCells.Values)
-        {
-            unit.CellReached += OnCellReached;
-            unit.GridEscaped += OnGridEscaped;
-        }
     }
 
-    private void OnCellReached(Unit unit, Cell newCell)
+    public void OnGridEscaped(Unit unit, Cell lastCell)
     {
-        Cell oldCell = GetCell(unit);
-
-        if (oldCell != null)
-            _occupiedCells.Remove(oldCell);
-
-        _occupiedCells[newCell] = unit;
-        Debug.Log($"Unit {unit.name}: {oldCell?.name} -> {newCell.name}");
-    }
-
-    private void OnGridEscaped(Unit unit, Cell lastCell)
-    {
-        unit.CellReached -= OnCellReached;
-        unit.GridEscaped -= OnGridEscaped;
-
         _occupiedCells.Remove(lastCell);
         Debug.Log($"Unit {unit.name} escaped from {lastCell.name}");
     }

@@ -30,57 +30,7 @@ public class Level : MonoBehaviour
 
     private void OnUnitHit(Unit unit)
     {
-        _placer.OnUnitHit(unit);
-
-        //Debug.Log(unit.transform.gameObject.name + " hitt");
-
-        //SeatingPlace place;
-
-        //switch (unit.State)
-        //{
-        //    case States.InGrid:
-        //        if (_placementHandler.TryGetPlace(unit, out place))
-        //        {
-        //            List<Cell> path = new List<Cell>();
-        //            Debug.Log("place getted");
-
-        //            if (_finder.TryFind(unit, out path))
-        //            {
-        //                Debug.Log("path finded");
-
-        //                place.Switch(States.Captured);
-        //                _unlocker.OnPlaceOccupied(place);
-        //                unit.Move(path, place);
-        //            }
-        //            else
-        //            {
-        //                Debug.Log("path NOT finded");
-        //            }
-        //        }
-        //        else
-        //        {
-        //            Debug.Log("place NOT getted");
-        //        }
-        //        break;
-
-        //    case States.Waiting:
-        //        if (_placementHandler.TryGetPlace(unit, out place))
-        //        {
-        //            List<Cell> path = new List<Cell>();
-        //            Debug.Log("place getted");
-        //            place.Switch(States.Captured);
-        //            _unlocker.OnPlaceOccupied(place);
-        //            unit.Move(path, place);
-        //        }
-        //        else
-        //        {
-        //            Debug.Log("place NOT getted");
-        //        }
-        //        break;
-
-        //    case States.sitted:
-        //        break;
-        //}
+        _placer.OnUnitHit(unit);        
     }
 
     public void Init(List<Unit> units, IReadOnlyList<RuntimeCellsRow> grid, List<SeatingPlace> seatingPlaces, List<SeatingPlace> waitingPlaces, AirPlane plane, PlaceUnlocker unlocker, UnitPlacer placer)

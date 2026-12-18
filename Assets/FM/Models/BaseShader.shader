@@ -29,6 +29,8 @@ Shader "Custom/AnimeToon"
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
 
+            Cull Off
+
             HLSLPROGRAM
 
             #pragma vertex vert
@@ -88,7 +90,6 @@ Shader "Custom/AnimeToon"
 
                 OUT.positionCS = positionInputs.positionCS;
                 OUT.normalWS = normalInputs.normalWS;
-                OUT.positionCS = positionInputs.positionCS;
 
                 OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
                 OUT.overlayUV = TRANSFORM_TEX(IN.uv, _OverlayTex);
@@ -98,19 +99,16 @@ Shader "Custom/AnimeToon"
                 return OUT;
             }
 
-            half4 frag(Varyings IN) : SV_Target
+            half4 frag(Varyings IN, FRONT_FACE_TYPE face : FRONT_FACE_SEMANTIC) : SV_Target
             {
-                // Основная текстура
                 half4 baseColor = SAMPLE_TEXTURE2D(
                     _BaseMap,
                     sampler_BaseMap,
                     IN.uv
                 );
 
-                // Цвет модели
                 baseColor.rgb *= _TintColor.rgb;
 
-                // Дополнительная текстура
                 half4 overlay = SAMPLE_TEXTURE2D(
                     _OverlayTex,
                     sampler_OverlayTex,
@@ -125,16 +123,20 @@ Shader "Custom/AnimeToon"
 
                 half3 normalWS = normalize(IN.normalWS);
 
+                // Разворачиваем нормаль обратной стороны полигона.
+                if (!IS_FRONT_VFACE(face, true, false))
+                {
+                    normalWS = -normalWS;
+                }
+
                 Light mainLight = GetMainLight(IN.shadowCoord);
 
                 half NdotL = saturate(
                     dot(normalWS, mainLight.direction)
                 );
 
-                // Учитываем тени от объектов
                 half lighting = NdotL * mainLight.shadowAttenuation;
 
-                // Два цвета: основной и теневой
                 half3 toonColor;
 
                 if (lighting < _ShadowThreshold)

@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,10 @@ using UnityEngine;
 public class PlaceUnlocker
 {
     private Dictionary<SeatingPlace, List<SeatingPlace>> _unlockMap = new Dictionary<SeatingPlace, List<SeatingPlace>>();
+
+    private SeatingPlace _currentUnlockerPlace;
+
+    public SeatingPlace CurrentUnlockerPlace => _currentUnlockerPlace;
 
     public event Action PlacesUnlocked;
 
@@ -40,6 +45,8 @@ public class PlaceUnlocker
 
             _unlockMap.Add(key, unlockPlaces);
         }
+
+        UpdateCurrentUnlockerPlace();
     }
 
     public void OnPlaceOccupied(SeatingPlace place)
@@ -47,11 +54,52 @@ public class PlaceUnlocker
         if (!_unlockMap.TryGetValue(place, out var places))
             return;
 
-        for (int i = 0; i < places.Count; i++)
+        // Скрываем предыдущую подсветку
+        foreach (SeatingPlace unlockPlace in places)
         {
-            places[i].Switch(States.Active);
+            if (unlockPlace.TryGetComponent(out Paintable paintable))
+                paintable.HideOutline();
+
+            unlockPlace.Switch(States.Active);
         }
 
+        // Удаляем обработанный триггер
+        _unlockMap.Remove(place);
+
+        UpdateCurrentUnlockerPlace();
+
         PlacesUnlocked?.Invoke();
+    }
+
+    private void UpdateCurrentUnlockerPlace()
+    {
+        if (_currentUnlockerPlace != null && _unlockMap.TryGetValue(_currentUnlockerPlace, out var previousPlaces))
+        {
+            foreach (SeatingPlace place in previousPlaces)
+            {
+                if (place.TryGetComponent(out Paintable paintable))
+                    paintable.HideOutline();
+            }
+        }
+
+        _currentUnlockerPlace = null;
+
+        foreach (var pair in _unlockMap)
+        {
+            if (pair.Value.Count > 0)
+            {
+                _currentUnlockerPlace = pair.Key;
+                break;
+            }
+        }
+
+        if (_currentUnlockerPlace != null && _unlockMap.TryGetValue(_currentUnlockerPlace, out var unlockPlaces))
+        {
+            foreach (SeatingPlace place in unlockPlaces)
+            {
+                if (place.TryGetComponent(out Paintable paintable))
+                    paintable.ShowOutline();
+            }
+        }
     }
 }

@@ -9,11 +9,10 @@ public class UnitMover : MonoBehaviour
     [SerializeField] private float _speed = 3f;
 
     private Coroutine _moveingCoroutine;
-    public event Action<Cell> CellReached;
-    public event Action<Cell> GridEscaped;
 
+    public event Action<SeatingPlace> Sitted;
 
-    public void Move(List<Cell> cells, SeatingPlace place)
+    public void Move(List<Transform> path, SeatingPlace place)
     {
         if (_moveingCoroutine != null)
         {
@@ -21,25 +20,21 @@ public class UnitMover : MonoBehaviour
             _moveingCoroutine = null;
         }
 
-        if (cells == null)
-        {
-            _moveingCoroutine = StartCoroutine(Moveing(place.transform.position));
-        }
-        else
-        {
-            GridEscaped?.Invoke(cells[0]);
-            _moveingCoroutine = StartCoroutine(MoveRoutine(cells, place));
-        }
+        _moveingCoroutine = StartCoroutine(MoveRoutine(path, place));
     }
 
-    private IEnumerator MoveRoutine(List<Cell> cells, SeatingPlace place)
+    private IEnumerator MoveRoutine(List<Transform> path, SeatingPlace place)
     {
-        foreach (Cell cell in cells)
-        {
-            yield return Moveing(cell.transform.position);
+        if (path != null)
+        {       
+            foreach (Transform cell in path)
+            {
+                yield return Moveing(cell.position);
+            }
         }
 
         yield return Moveing(place.transform.position);
+        Sitted?.Invoke(place);
 
         _moveingCoroutine = null;
     }

@@ -18,18 +18,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dc0db9d13fd8339498ea23b2409ac210, type: 2}
   _rules:
   - {fileID: 11400000, guid: 15928374ff430004893f171faa6e9ab0, type: 2}
-  _units:
-  - {fileID: 11400000, guid: 21e8a9775602ae24191068f29c49801e, type: 2}
-  - {fileID: 11400000, guid: 21e8a9775602ae24191068f29c49801e, type: 2}
-  - {fileID: 11400000, guid: 21e8a9775602ae24191068f29c49801e, type: 2}
-  - {fileID: 11400000, guid: e39c8b6c4857bcf428baa4d9adb7157f, type: 2}
-  - {fileID: 11400000, guid: e39c8b6c4857bcf428baa4d9adb7157f, type: 2}
-  - {fileID: 11400000, guid: e39c8b6c4857bcf428baa4d9adb7157f, type: 2}
-  - {fileID: 11400000, guid: 21e8a9775602ae24191068f29c49801e, type: 2}
-  - {fileID: 11400000, guid: e39c8b6c4857bcf428baa4d9adb7157f, type: 2}
-  - {fileID: 11400000, guid: 21e8a9775602ae24191068f29c49801e, type: 2}
-  - {fileID: 11400000, guid: e39c8b6c4857bcf428baa4d9adb7157f, type: 2}
-  _placePrefab: {fileID: 4377541256655173035, guid: 7610ff2e6c339d14182abf16e5112bab,
+  - {fileID: 11400000, guid: 38899e54614827942b65aedb1a0caa82, type: 2}
+  _genders: 01000000010000000000000000000000010000000100000000000000010000000100000000000000
+  _placePrefab: {fileID: 6112760711201324471, guid: 7610ff2e6c339d14182abf16e5112bab,
     type: 3}
   _planeData: {fileID: 11400000, guid: ff559865ecb4eed438179a309f8887b6, type: 2}
   _unlockData: {fileID: 11400000, guid: 6c11a70d268854f4399d83e459905535, type: 2}

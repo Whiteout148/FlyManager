@@ -13,6 +13,11 @@ public class PathFinder
         _occupancy = occupancy;
     }
 
+    public void OnGridEscaped(Unit unit, Cell cell)
+    {
+        _occupancy.OnGridEscaped(unit, cell);
+    }
+
     public bool TryFind(Unit unit, out List<Cell> path)
     {
         path = null;

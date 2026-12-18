@@ -12,26 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b71ebf39220069458ed10e75ef176b8, type: 3}
   m_Name: ColorRule
   m_EditorClassIdentifier: 
-  _useRule: 1
+  _containsUI: 0
+  _filterState: 0
+  _unitIndexes: 06000000070000000800000009000000
+  _placeIndexes: 02000000050000000600000004000000
   _unitsColor:
   - {r: 0, g: 0, b: 1, a: 0}
   - {r: 0, g: 0, b: 1, a: 0}
   - {r: 0, g: 0, b: 1, a: 0}
   - {r: 1, g: 0, b: 0, a: 0}
+  - {r: 0, g: 0, b: 1, a: 0}
   - {r: 1, g: 0, b: 0, a: 0}
-  - {r: 1, g: 0, b: 0, a: 0}
-  - {r: 1, g: 0, b: 0, a: 0}
-  - {r: 1, g: 1, b: 0, a: 0}
-  - {r: 1, g: 1, b: 0, a: 0}
-  - {r: 1, g: 1, b: 0, a: 0}
   _seatsColor:
   - {r: 0, g: 0, b: 1, a: 0}
   - {r: 0, g: 0, b: 1, a: 0}
   - {r: 0, g: 0, b: 1, a: 0}
   - {r: 1, g: 0, b: 0, a: 0}
   - {r: 1, g: 0, b: 0, a: 0}
-  - {r: 1, g: 0, b: 0, a: 0}
-  - {r: 1, g: 0, b: 0, a: 0}
-  - {r: 1, g: 1, b: 0, a: 0}
-  - {r: 1, g: 1, b: 0, a: 0}
-  - {r: 1, g: 1, b: 0, a: 0}
+  - {r: 0, g: 0, b: 1, a: 0}

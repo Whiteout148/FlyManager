@@ -17,11 +17,6 @@ public class GridArranger : MonoBehaviour
 
         for (int i = 0; i < rows.Count; i++)
         {
-            Debug.Log($"Row {i}: Count = {rows[i].Count}, Offset = {rows[i].Offset}");
-        }
-
-        for (int i = 0; i < rows.Count; i++)
-        {
             maxWidth = Mathf.Max(maxWidth, rows[i].Count + rows[i].Offset);
         }
 

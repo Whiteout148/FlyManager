@@ -6,23 +6,24 @@ using UnityEngine;
 public class Unit : MonoBehaviour, IStateSwitcher
 {
     [SerializeField] private UnitMover _mover;
+    [SerializeField] private UnitAnimator _unitAnimator;
 
+    private SeatingPlace _currentPlace;
     private States _currentState;
-    public States State => _currentState;
 
-    public event Action<Unit, Cell> CellReached;
-    public event Action<Unit, Cell> GridEscaped;
+    public event Action<States> StateChanged;
+    public event Action GoToSit;
+
+    public States State => _currentState;
 
     private void OnEnable()
     {
-        _mover.CellReached += OnCellReached;
-        _mover.GridEscaped += OnGridEscaped;
+        _mover.Sitted += OnSitted;
     }
 
     private void OnDisable()
     {
-        _mover.CellReached -= OnCellReached;
-        _mover.GridEscaped -= OnGridEscaped;
+        _mover.Sitted -= OnSitted;
     }
 
     private void Awake()
@@ -33,20 +34,39 @@ public class Unit : MonoBehaviour, IStateSwitcher
     public void Switch(States state)
     {
         _currentState = state;
+        StateChanged?.Invoke(_currentState);
     }
 
-    public void Move(List<Cell> path, SeatingPlace place)
+    public void OnSeatingPlaceFounded(List<Transform> path, SeatingPlace place)
     {
+        GoToPlace(path, place);
+        GoToSit?.Invoke();
+        Switch(States.Sitted);
+    }
+
+    public void OnWaitingPlaceFounded(List<Transform> path, SeatingPlace place)
+    {
+        GoToPlace(path, place);
+        Switch(States.Waiting);
+    }
+
+    private void GoToPlace(List<Transform> path, SeatingPlace place)
+    {
+        if (_currentPlace != null)
+        {
+            _currentPlace.Switch(States.Active);
+        }
+
+        _currentPlace = place;
+        _unitAnimator.SetMoving();
         _mover.Move(path, place);
     }
 
-    private void OnGridEscaped(Cell cell)
+    private void OnSitted(SeatingPlace place)
     {
-        GridEscaped?.Invoke(this, cell);
-    }
-
-    private void OnCellReached(Cell cell)
-    {
-        CellReached?.Invoke(this, cell);
+        place.Switch(States.Captured);
+        _unitAnimator.SetSitting();
+        transform.parent = place.transform;
+        transform.localEulerAngles = Vector3.zero;
     }
 }

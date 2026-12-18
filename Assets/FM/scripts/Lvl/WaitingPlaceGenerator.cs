@@ -17,6 +17,12 @@ public class WaitingPlaceGenerator : MonoBehaviour
             SeatingPlace place = Instantiate(_prefab, transform);
 
             place.Init();
+
+            if (place.TryGetComponent(out Paintable paintable))
+            {
+                place.AddActiveState(new ColorState(paintable, Color.white));
+            }
+
             place.transform.localPosition = Vector3.right * (_offset * i);
 
             places.Add(place);

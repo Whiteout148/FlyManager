@@ -14,10 +14,8 @@ public class ColorRuleRealizer : IRealizeRule
 
     public void Realize(List<Unit> units, List<SeatingPlace> places)
     {
-        if(units.Count != _rule.UnitsColor.Count) 
-            throw new IndexOutOfRangeException();
-        if (places.Count != _rule.SeatsColor.Count)
-            throw new IndexOutOfRangeException();
+        units = _rule.FiltUnits(units);
+        places = _rule.FiltPlaces(places);
 
         for (int i = 0; i < units.Count; i++)
         {
@@ -29,9 +27,11 @@ public class ColorRuleRealizer : IRealizeRule
 
         for (int i = 0; i < places.Count; i++)
         {
+            places[i].Switch(States.Inactive);
+
             if (places[i].TryGetComponent(out Paintable paintable))
             {
-                places[i].AddStates(new ColorState(paintable, _rule.SeatsColor[i]), new ColorState(paintable), new ColorState(paintable, Color.gray));
+                places[i].AddActiveState(new ColorState(paintable, _rule.SeatsColor[i]));
             }
         }
     }
